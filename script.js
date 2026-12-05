@@ -16,7 +16,7 @@ let ultimaFecha = null;
 
 async function iniciar() {
   try {
-    const r = await fetch('fotos/fotos.json');
+    const r = await fetch('fotos/fotos.json', { cache: 'no-cache' });
     fotos = await r.json();
   } catch {
     fotos = [];
