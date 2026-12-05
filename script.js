@@ -29,6 +29,7 @@ async function iniciar() {
   }
   if (![...porFecha.keys()].some(Boolean)) document.getElementById('boton-fecha').disabled = true;
   pintarGaleria();
+  iniciarAdviento();
   cambiarVista();
 }
 
@@ -107,24 +108,26 @@ function tarjetaAlbum(nombre, lista) {
   return fig;
 }
 
-/* ---------- Vistas: inicio y galería (con el botón "atrás" del celular funcionando) ---------- */
+/* ---------- Vistas: inicio, galería y adviento (el botón "atrás" del celular funciona) ---------- */
+
+const VISTAS = { '': 'vista-inicio', '#galeria': 'vista-galeria', '#adviento': 'vista-adviento' };
 
 function cambiarVista() {
-  const enGaleria = location.hash === '#galeria';
-  document.getElementById('vista-inicio').classList.toggle('oculto', enGaleria);
-  document.getElementById('vista-galeria').classList.toggle('oculto', !enGaleria);
+  const activa = VISTAS[location.hash] || 'vista-inicio';
+  for (const id of Object.values(VISTAS)) document.getElementById(id).classList.toggle('oculto', id !== activa);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', cambiarVista);
-let galeriaDesdeBoton = false;
-document.getElementById('boton-galeria').addEventListener('click', () => {
-  galeriaDesdeBoton = true;
-  location.hash = 'galeria';
-});
-document.getElementById('boton-volver').addEventListener('click', () => {
-  // Si se entró con el botón, "atrás" vuelve al inicio; si se abrió el link directo, quita el #galeria
-  if (galeriaDesdeBoton) { galeriaDesdeBoton = false; history.back(); } else location.hash = '';
-});
+
+let entroConBoton = false;
+document.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => {
+  entroConBoton = true;
+  location.hash = b.dataset.ir;
+}));
+document.querySelectorAll('.volver').forEach((b) => b.addEventListener('click', () => {
+  // Si se entró con un botón, "atrás" vuelve al inicio; si se abrió el link directo, quita el #
+  if (entroConBoton) { entroConBoton = false; history.back(); } else location.hash = '';
+}));
 
 /* ---------- Fecha random + contador en vivo ---------- */
 

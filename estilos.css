@@ -140,3 +140,99 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
 footer { text-align: center; padding: 3rem 1rem; font-size: .85rem; }
 
 .oculto { display: none !important; }
+
+/* ---------- Calendario de adviento ---------- */
+:root { --rojo: #c0392b; --verde: #2e6b4f; --dorado: #c9a24d; }
+
+.boton-navidad { background: var(--verde); border-color: var(--verde); box-shadow: 0 6px 20px rgba(46, 107, 79, .3); }
+.boton-navidad:hover { background: #24563f; border-color: #24563f; }
+.boton-chico { font-size: 1rem; padding: .6rem 1.5rem; margin-top: 1rem; }
+
+#vista-adviento { max-width: 560px; }
+.adviento-cabecera { text-align: center; margin-bottom: 1.25rem; }
+.adviento-cabecera h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 1.8rem; color: var(--verde); }
+.adviento-cabecera p { margin-top: .3rem; font-size: .95rem; }
+
+.adviento {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem;
+  padding: .8rem; border-radius: 12px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='8' y='26' font-size='14' opacity='.12'%3E❄%3C/text%3E%3C/svg%3E");
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.puerta {
+  position: relative; aspect-ratio: 3 / 4; border: none; padding: 0; cursor: pointer;
+  background: #fbefe6; border-radius: 8px; perspective: 600px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.12);
+  font-family: inherit;
+}
+.puerta-interior {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 1.9rem;
+}
+.puerta-hoja {
+  position: absolute; inset: 0; border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem;
+  color: white; transform-origin: left center; transition: transform .7s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,.15);
+  backface-visibility: hidden;
+}
+.puerta-numero { font-family: 'Playfair Display', serif; font-size: 1.6rem; line-height: 1; }
+.puerta-candado { font-size: .8rem; opacity: 0; }
+
+.rojo .puerta-hoja { background: var(--rojo); }
+.verde .puerta-hoja { background: var(--verde); }
+.rosa .puerta-hoja { background: var(--rosa); }
+.dorado .puerta-hoja { background: var(--dorado); }
+/* cintita de regalo */
+.puerta-hoja::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; margin-left: -3px;
+  background: rgba(255,255,255,.25);
+}
+
+.cerrada .puerta-hoja { opacity: .6; }
+.cerrada .puerta-candado { opacity: .9; }
+.disponible .puerta-hoja { animation: latido 2.2s ease-in-out infinite; }
+.hoy .puerta-hoja { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--dorado), 0 0 18px rgba(201, 162, 77, .8); }
+.abierta .puerta-hoja { transform: rotateY(-105deg); box-shadow: none; }
+.abierta .puerta-interior { animation: none; }
+
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.sacudir { animation: sacudir .45s; }
+@keyframes sacudir {
+  0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); }
+}
+
+.adviento-aviso { text-align: center; margin-top: 1rem; min-height: 1.5em; color: var(--rojo); }
+
+/* Tarjeta de la sorpresa */
+.sorpresa-fondo {
+  position: fixed; inset: 0; z-index: 20; background: rgba(30, 20, 20, .65);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.sorpresa-tarjeta {
+  position: relative; width: 100%; max-width: 380px; max-height: 90vh; overflow-y: auto;
+  background: white; border-radius: 14px; padding: 1.6rem 1.4rem 1.8rem; text-align: center;
+  border: 2px dashed var(--rosa); outline: 8px solid white;
+  animation: aparecer-tarjeta .45s cubic-bezier(.2, 1.4, .4, 1);
+}
+@keyframes aparecer-tarjeta { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+.sorpresa-cerrar { position: absolute; top: .3rem; right: .6rem; background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--texto); }
+.sorpresa-dia { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
+.sorpresa-emoji { font-size: 3.5rem; margin: .4rem 0; }
+.sorpresa-etiqueta { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--rosa-oscuro); }
+.sorpresa-tarjeta h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 1.5rem; color: var(--rosa-oscuro); margin: .2rem 0 .8rem; }
+.sorpresa-texto { line-height: 1.55; }
+.sorpresa-foto img { width: 100%; border-radius: 6px; display: block; }
+.sorpresa-foto p { font-size: .8rem; margin: .4rem 0 .8rem; }
+
+.sello {
+  display: inline-block; margin-top: 1.1rem; padding: .3rem 1rem;
+  border: 3px solid var(--rojo); color: var(--rojo); border-radius: 6px;
+  font-weight: 400; letter-spacing: .2em; transform: rotate(-8deg); opacity: .85;
+  animation: sellar .35s ease-out;
+}
+@keyframes sellar { from { transform: rotate(-8deg) scale(2); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: .85; } }
+
+.confeti { position: fixed; top: -40px; z-index: 30; pointer-events: none; animation: caer 3s linear forwards; }
+@keyframes caer { to { transform: translateY(110vh) rotate(360deg); opacity: .3; } }

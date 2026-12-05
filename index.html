@@ -6,7 +6,7 @@
   <title>Mi Amor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=4">
+  <link rel="stylesheet" href="estilos.css?v=5">
 </head>
 <body>
   <header>
@@ -17,7 +17,8 @@
   <section id="vista-inicio" class="sorpresa">
     <div class="botones">
       <button id="boton-fecha" class="boton">✨ Fecha random ✨</button>
-      <button id="boton-galeria" class="boton boton-secundario">📷 Galería</button>
+      <button id="boton-galeria" class="boton boton-secundario" data-ir="galeria">📷 Galería</button>
+      <button id="boton-adviento" class="boton boton-navidad" data-ir="adviento">🎄 Calendario de adviento</button>
     </div>
     <div id="resultado" class="resultado oculto">
       <p class="resultado-fecha" id="resultado-fecha"></p>
@@ -31,10 +32,34 @@
   </section>
 
   <main id="vista-galeria" class="oculto">
-    <button id="boton-volver" class="volver">‹ Volver</button>
+    <button class="volver">‹ Volver</button>
     <div id="galeria"></div>
     <p id="vacio" class="vacio oculto">Todavía no hay fotos… pronto 💕</p>
   </main>
+
+  <main id="vista-adviento" class="oculto">
+    <button class="volver">‹ Volver</button>
+    <div class="adviento-cabecera">
+      <h2>Calendario de adviento</h2>
+      <p id="adviento-estado"></p>
+    </div>
+    <div id="adviento" class="adviento"></div>
+    <p id="adviento-aviso" class="adviento-aviso" aria-live="polite"></p>
+  </main>
+
+  <div id="sorpresa" class="sorpresa-fondo oculto">
+    <div class="sorpresa-tarjeta" role="dialog" aria-modal="true">
+      <button class="sorpresa-cerrar" aria-label="Cerrar">×</button>
+      <p class="sorpresa-dia" id="sorpresa-dia"></p>
+      <div class="sorpresa-emoji" id="sorpresa-emoji"></div>
+      <p class="sorpresa-etiqueta" id="sorpresa-etiqueta"></p>
+      <h3 id="sorpresa-titulo"></h3>
+      <div id="sorpresa-foto" class="sorpresa-foto"></div>
+      <p id="sorpresa-texto" class="sorpresa-texto"></p>
+      <button id="sorpresa-canjear" class="boton boton-chico"></button>
+      <div id="sorpresa-sello" class="sello oculto">CANJEADO</div>
+    </div>
+  </div>
 
   <div id="visor" class="visor oculto">
     <button class="visor-cerrar" aria-label="Cerrar">×</button>
@@ -48,6 +73,7 @@
 
   <footer>Hecho con ❤️</footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
+  <script src="adviento.js?v=5"></script>
 </body>
 </html>
