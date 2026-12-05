@@ -14,18 +14,25 @@
     <p class="subtitulo">Nuestros momentos juntos</p>
   </header>
 
-  <section class="sorpresa">
-    <button id="boton-fecha">✨ Fecha random ✨</button>
+  <section id="vista-inicio" class="sorpresa">
+    <div class="botones">
+      <button id="boton-fecha" class="boton">✨ Fecha random ✨</button>
+      <button id="boton-galeria" class="boton boton-secundario">📷 Galería</button>
+    </div>
     <div id="resultado" class="resultado oculto">
       <p class="resultado-fecha" id="resultado-fecha"></p>
       <div id="resultado-medio" class="resultado-medio"></div>
       <p class="resultado-nota" id="resultado-nota"></p>
-      <button id="resultado-ver" class="resultado-ver oculto"></button>
+      <div class="contador">
+        <p class="contador-titulo">Han pasado</p>
+        <div id="contador" class="contador-numeros"></div>
+      </div>
     </div>
   </section>
 
-  <main>
-    <div id="galeria" class="galeria"></div>
+  <main id="vista-galeria" class="oculto">
+    <button id="boton-volver" class="volver">‹ Volver</button>
+    <div id="galeria"></div>
     <p id="vacio" class="vacio oculto">Todavía no hay fotos… pronto 💕</p>
   </main>
 

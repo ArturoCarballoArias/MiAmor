@@ -1,6 +1,8 @@
 # Mi Amor
 
-Página con una galería de fotos y videos, y un botón de **fecha random**: elige al azar uno de los días que tienen fotos y muestra un recuerdo de ese día.
+Página con dos botones:
+- **Fecha random**: elige al azar uno de los días que tienen fotos, muestra un recuerdo de ese día y un contador en vivo del tiempo que ha pasado desde entonces.
+- **Galería**: todas las fotos y videos agrupados por fecha.
 
 Las capturas de videollamada (`rtc-snapshot-…`) se agrupan en un solo álbum. Para agrupar otras fotos, ponles el mismo `"grupo"` en `fotos/fotos.json`.
 

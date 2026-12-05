@@ -3,7 +3,7 @@
 // Las fotos con el mismo "grupo" se muestran juntas en un solo álbum.
 
 const formatoFecha = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' });
-const aFecha = (s) => new Date(s + 'T12:00:00');
+const aFecha = (s) => new Date(s + 'T00:00:00');
 const ruta = (f) => 'fotos/' + encodeURIComponent(f.archivo);
 const esVideo = (f) => /\.(mp4|mov|webm)$/i.test(f.archivo);
 const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
@@ -11,7 +11,7 @@ const descripcion = (f) =>
   [f.fecha && formatoFecha.format(aFecha(f.fecha)), f.texto].filter(Boolean).join(' · ');
 
 let fotos = [];
-let porFecha = new Map(); // "AAAA-MM-DD" -> fotos de ese día
+const porFecha = new Map(); // "AAAA-MM-DD" -> fotos de ese día
 let ultimaFecha = null;
 
 async function iniciar() {
@@ -21,14 +21,15 @@ async function iniciar() {
   } catch {
     fotos = [];
   }
-  // Primero las fotos con fecha (de la más antigua a la más reciente), al final las que no tienen
   fotos.sort((a, b) => (!a.fecha - !b.fecha) || (a.fecha || '').localeCompare(b.fecha || ''));
   for (const f of fotos) {
-    if (!f.fecha) continue;
-    if (!porFecha.has(f.fecha)) porFecha.set(f.fecha, []);
-    porFecha.get(f.fecha).push(f);
+    const clave = f.fecha || '';
+    if (!porFecha.has(clave)) porFecha.set(clave, []);
+    porFecha.get(clave).push(f);
   }
+  if (![...porFecha.keys()].some(Boolean)) document.getElementById('boton-fecha').disabled = true;
   pintarGaleria();
+  cambiarVista();
 }
 
 // Crea una <img> o un <video> según el archivo
@@ -48,36 +49,44 @@ function medio(f, { controles = false } = {}) {
   return img;
 }
 
+/* ---------- Galería por fecha ---------- */
+
 function pintarGaleria() {
   const galeria = document.getElementById('galeria');
   if (!fotos.length) document.getElementById('vacio').classList.remove('oculto');
-  if (!porFecha.size) document.getElementById('boton-fecha').disabled = true;
 
-  const sueltas = fotos.filter((f) => !f.grupo);
-  const grupos = new Map();
-  for (const f of fotos.filter((f) => f.grupo)) {
-    if (!grupos.has(f.grupo)) grupos.set(f.grupo, []);
-    grupos.get(f.grupo).push(f);
+  for (const [fecha, delDia] of porFecha) {
+    const seccion = document.createElement('section');
+    seccion.className = 'dia';
+    const titulo = document.createElement('h2');
+    titulo.textContent = fecha ? formatoFecha.format(aFecha(fecha)) : 'Sin fecha';
+    const rejilla = document.createElement('div');
+    rejilla.className = 'rejilla';
+
+    const sueltas = delDia.filter((f) => !f.grupo);
+    sueltas.forEach((f, i) => rejilla.append(tarjetaFoto(f, sueltas, i)));
+    const grupos = new Map();
+    delDia.filter((f) => f.grupo).forEach((f) => {
+      if (!grupos.has(f.grupo)) grupos.set(f.grupo, []);
+      grupos.get(f.grupo).push(f);
+    });
+    for (const [nombre, lista] of grupos) rejilla.append(tarjetaAlbum(nombre, lista));
+
+    seccion.append(titulo, rejilla);
+    galeria.append(seccion);
   }
-
-  // Cada álbum va en la galería donde le toca por fecha
-  const tarjetas = [
-    ...sueltas.map((f) => ({ fecha: f.fecha, el: tarjetaFoto(f, sueltas) })),
-    ...[...grupos].map(([nombre, lista]) => ({ fecha: lista[0].fecha, el: tarjetaAlbum(nombre, lista) })),
-  ];
-  tarjetas.sort((a, b) => (!a.fecha - !b.fecha) || (a.fecha || '').localeCompare(b.fecha || ''));
-  tarjetas.forEach((t) => galeria.append(t.el));
 }
 
-function tarjetaFoto(f, lista) {
+function tarjetaFoto(f, lista, i) {
   const fig = document.createElement('figure');
   fig.append(medio(f));
   if (esVideo(f)) fig.classList.add('es-video');
-  const cap = document.createElement('figcaption');
-  cap.textContent = descripcion(f);
-  if (!cap.textContent) cap.classList.add('oculto');
-  fig.append(cap);
-  fig.addEventListener('click', () => abrirVisor(lista, lista.indexOf(f)));
+  if (f.texto) {
+    const cap = document.createElement('figcaption');
+    cap.textContent = f.texto;
+    fig.append(cap);
+  }
+  fig.addEventListener('click', () => abrirVisor(lista, i));
   return fig;
 }
 
@@ -88,37 +97,55 @@ function tarjetaAlbum(nombre, lista) {
   mosaico.className = 'mosaico';
   lista.slice(0, 4).forEach((f) => mosaico.append(medio(f)));
   const cap = document.createElement('figcaption');
-  const fechas = [...new Set(lista.map((f) => f.fecha).filter(Boolean))];
-  cap.innerHTML = `<strong></strong><span></span>`;
-  cap.querySelector('strong').textContent = nombre;
-  cap.querySelector('span').textContent =
-    [fechas.length === 1 && formatoFecha.format(aFecha(fechas[0])), `${lista.length} fotos`].filter(Boolean).join(' · ');
+  const nombreEl = document.createElement('strong');
+  nombreEl.textContent = nombre;
+  const cuantas = document.createElement('span');
+  cuantas.textContent = `${lista.length} fotos`;
+  cap.append(nombreEl, cuantas);
   fig.append(mosaico, cap);
   fig.addEventListener('click', () => abrirVisor(lista, 0));
   return fig;
 }
 
+/* ---------- Vistas: inicio y galería (con el botón "atrás" del celular funcionando) ---------- */
+
+function cambiarVista() {
+  const enGaleria = location.hash === '#galeria';
+  document.getElementById('vista-inicio').classList.toggle('oculto', enGaleria);
+  document.getElementById('vista-galeria').classList.toggle('oculto', !enGaleria);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', cambiarVista);
+let galeriaDesdeBoton = false;
+document.getElementById('boton-galeria').addEventListener('click', () => {
+  galeriaDesdeBoton = true;
+  location.hash = 'galeria';
+});
+document.getElementById('boton-volver').addEventListener('click', () => {
+  // Si se entró con el botón, "atrás" vuelve al inicio; si se abrió el link directo, quita el #galeria
+  if (galeriaDesdeBoton) { galeriaDesdeBoton = false; history.back(); } else location.hash = '';
+});
+
+/* ---------- Fecha random + contador en vivo ---------- */
+
+let fechaContador = null;
+
 // Elige al azar uno de los días que tienen fotos y muestra un recuerdo de ese día
 function fechaRandom() {
-  const fechas = [...porFecha.keys()];
+  const fechas = [...porFecha.keys()].filter(Boolean);
   let fecha = azar(fechas);
   if (fechas.length > 1) while (fecha === ultimaFecha) fecha = azar(fechas); // no repetir el mismo día seguido
   ultimaFecha = fecha;
 
-  const delDia = porFecha.get(fecha);
-  const elegida = azar(delDia);
-
+  const elegida = azar(porFecha.get(fecha));
   document.getElementById('resultado-fecha').textContent = formatoFecha.format(aFecha(fecha));
   const caja = document.getElementById('resultado-medio');
   caja.replaceChildren(medio(elegida, { controles: esVideo(elegida) }));
-  caja.onclick = esVideo(elegida) ? null : () => abrirVisor(delDia, delDia.indexOf(elegida));
+  caja.onclick = esVideo(elegida) ? null : () => abrirVisor([elegida], 0);
+  document.getElementById('resultado-nota').textContent = elegida.texto || '';
 
-  const nota = document.getElementById('resultado-nota');
-  nota.textContent = elegida.texto || '';
-  const ver = document.getElementById('resultado-ver');
-  ver.classList.toggle('oculto', delDia.length < 2);
-  ver.textContent = `Ver los ${delDia.length} recuerdos de este día`;
-  ver.onclick = () => abrirVisor(delDia, delDia.indexOf(elegida));
+  fechaContador = aFecha(fecha);
+  actualizarContador();
 
   const res = document.getElementById('resultado');
   res.classList.add('oculto');
@@ -126,7 +153,51 @@ function fechaRandom() {
   res.classList.remove('oculto');
 }
 
-// Visor: recorre la lista con la que se abrió (la galería, un álbum o un día)
+// Años, meses, días, horas, minutos y segundos desde la fecha (a medianoche) hasta ahora
+function tiempoDesde(desde, ahora = new Date()) {
+  let anios = ahora.getFullYear() - desde.getFullYear();
+  let meses = ahora.getMonth() - desde.getMonth();
+  let dias = ahora.getDate() - desde.getDate();
+  if (dias < 0) {
+    meses--;
+    dias += new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate(); // días del mes anterior
+  }
+  if (meses < 0) { anios--; meses += 12; }
+  return {
+    anios, meses, dias,
+    horas: ahora.getHours(), minutos: ahora.getMinutes(), segundos: ahora.getSeconds(),
+  };
+}
+
+const UNIDADES = [
+  ['anios', 'año', 'años'], ['meses', 'mes', 'meses'], ['dias', 'día', 'días'],
+  ['horas', 'hora', 'horas'], ['minutos', 'minuto', 'minutos'], ['segundos', 'segundo', 'segundos'],
+];
+
+function actualizarContador() {
+  if (!fechaContador) return;
+  const t = tiempoDesde(fechaContador);
+  const caja = document.getElementById('contador');
+  if (!caja.children.length) {
+    for (const [clave] of UNIDADES) {
+      const u = document.createElement('div');
+      u.className = 'unidad';
+      u.dataset.clave = clave;
+      u.innerHTML = '<span class="numero"></span><span class="etiqueta"></span>';
+      caja.append(u);
+    }
+  }
+  for (const [clave, uno, varios] of UNIDADES) {
+    const u = caja.querySelector(`[data-clave="${clave}"]`);
+    const reloj = ['horas', 'minutos', 'segundos'].includes(clave);
+    u.querySelector('.numero').textContent = reloj ? String(t[clave]).padStart(2, '0') : t[clave];
+    u.querySelector('.etiqueta').textContent = t[clave] === 1 ? uno : varios;
+  }
+}
+setInterval(actualizarContador, 1000);
+
+/* ---------- Visor ---------- */
+
 const visor = document.getElementById('visor');
 let listaVisor = [];
 let actual = 0;
