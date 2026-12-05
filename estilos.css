@@ -61,7 +61,7 @@ h1 {
 .resultado-medio img, .resultado-medio video { width: 100%; border-radius: 3px; display: block; cursor: pointer; }
 .resultado-nota:empty { display: none; }
 .resultado-fecha { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: .8rem; color: var(--rosa-oscuro); }
-.resultado-nota { margin-top: .8rem; font-size: .9rem; }
+.resultado-nota { margin-top: 1rem; font-size: 1rem; line-height: 1.6; white-space: pre-line; text-align: left; padding: 0 .25rem; }
 
 /* Contador en vivo */
 .contador { margin-top: 1.1rem; }
@@ -125,13 +125,19 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
 /* Visor */
 .visor {
   position: fixed; inset: 0;
-  background: rgba(30, 20, 20, .92);
+  background: rgba(25, 16, 16, .97);
   display: flex; align-items: center; justify-content: center;
   z-index: 10;
 }
 .visor figure { max-width: 90vw; max-height: 90vh; text-align: center; }
-.visor-medio img, .visor-medio video { max-width: 90vw; max-height: 82vh; border-radius: 4px; display: block; margin: 0 auto; }
+.visor-medio img, .visor-medio video { max-width: 90vw; max-height: 58vh; border-radius: 4px; display: block; margin: 0 auto; }
 .visor figcaption { color: #f5e6e0; margin-top: .75rem; }
+.visor-fecha { font-size: .85rem; opacity: .8; }
+.visor-mensaje {
+  margin: .5rem auto 0; max-width: 34rem; max-height: 26vh; overflow-y: auto;
+  line-height: 1.55; white-space: pre-line; text-align: left; padding: 0 .5rem;
+}
+.visor-mensaje:empty { display: none; }
 .visor button { position: absolute; background: none; border: none; color: white; font-size: 3rem; cursor: pointer; padding: 1rem; }
 .visor-cerrar { top: 0; right: .5rem; }
 .visor-flecha.izq { left: 0; }

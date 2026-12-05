@@ -7,8 +7,6 @@ const aFecha = (s) => new Date(s + 'T00:00:00');
 const ruta = (f) => 'fotos/' + encodeURIComponent(f.archivo);
 const esVideo = (f) => /\.(mp4|mov|webm)$/i.test(f.archivo);
 const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
-const descripcion = (f) =>
-  [f.fecha && formatoFecha.format(aFecha(f.fecha)), f.texto].filter(Boolean).join(' · ');
 
 let fotos = [];
 const porFecha = new Map(); // "AAAA-MM-DD" -> fotos de ese día
@@ -45,7 +43,7 @@ function medio(f, { controles = false } = {}) {
   }
   const img = document.createElement('img');
   img.src = ruta(f);
-  img.alt = f.texto || '';
+  img.alt = f.fecha ? 'Foto del ' + formatoFecha.format(aFecha(f.fecha)) : 'Foto';
   img.loading = 'lazy';
   return img;
 }
@@ -82,11 +80,6 @@ function tarjetaFoto(f, lista, i) {
   const fig = document.createElement('figure');
   fig.append(medio(f));
   if (esVideo(f)) fig.classList.add('es-video');
-  if (f.texto) {
-    const cap = document.createElement('figcaption');
-    cap.textContent = f.texto;
-    fig.append(cap);
-  }
   fig.addEventListener('click', () => abrirVisor(lista, i));
   return fig;
 }
@@ -216,7 +209,11 @@ function mostrar(i) {
   const f = listaVisor[actual];
   document.getElementById('visor-medio').replaceChildren(medio(f, { controles: true }));
   const contador = listaVisor.length > 1 ? ` (${actual + 1}/${listaVisor.length})` : '';
-  document.getElementById('visor-texto').textContent = descripcion(f) + contador;
+  document.getElementById('visor-fecha').textContent =
+    (f.fecha ? formatoFecha.format(aFecha(f.fecha)) : '') + contador;
+  const mensaje = document.getElementById('visor-mensaje');
+  mensaje.textContent = f.texto || '';
+  mensaje.scrollTop = 0;
   visor.querySelectorAll('.visor-flecha').forEach((b) => b.classList.toggle('oculto', listaVisor.length < 2));
 }
 
