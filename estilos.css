@@ -54,7 +54,12 @@ h1 {
   transform: rotate(-1deg);
   animation: aparecer .5s ease;
 }
-.resultado img { width: 100%; border-radius: 3px; display: block; }
+.resultado-medio img, .resultado-medio video { width: 100%; border-radius: 3px; display: block; cursor: pointer; }
+.resultado-nota:empty { display: none; }
+.resultado-ver {
+  margin-top: .9rem; background: none; border: 1px solid var(--rosa); color: var(--rosa-oscuro);
+  border-radius: 999px; padding: .45rem 1.1rem; font: inherit; font-size: .9rem; cursor: pointer;
+}
 .resultado-fecha { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: .8rem; color: var(--rosa-oscuro); }
 .resultado-nota { margin-top: .8rem; font-size: .9rem; }
 
@@ -77,8 +82,23 @@ main { max-width: 1200px; margin: 3rem auto; padding: 0 1rem; }
   background: white;
   box-shadow: 0 4px 14px rgba(0,0,0,.06);
 }
-.galeria img { width: 100%; display: block; transition: transform .4s; }
-.galeria figure:hover img { transform: scale(1.04); }
+.galeria img, .galeria video { width: 100%; display: block; transition: transform .4s; }
+.galeria figure:hover img, .galeria figure:hover video { transform: scale(1.04); }
+.galeria figure { position: relative; }
+
+/* Videos: icono de play encima */
+.es-video::after {
+  content: '▶'; position: absolute; top: .6rem; right: .6rem;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  background: rgba(0,0,0,.45); color: white; font-size: .9rem;
+  display: flex; align-items: center; justify-content: center; padding-left: .15rem;
+}
+
+/* Álbum: mosaico de 4 fotos */
+.mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.mosaico img, .mosaico video { aspect-ratio: 1; object-fit: cover; }
+.album figcaption { display: flex; flex-direction: column; gap: .15rem; }
+.album figcaption strong { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 1.05rem; color: var(--rosa-oscuro); }
 .galeria figcaption { padding: .5rem .75rem; font-size: .85rem; }
 
 .vacio { text-align: center; font-size: 1.1rem; }
@@ -91,7 +111,7 @@ main { max-width: 1200px; margin: 3rem auto; padding: 0 1rem; }
   z-index: 10;
 }
 .visor figure { max-width: 90vw; max-height: 90vh; text-align: center; }
-.visor img { max-width: 90vw; max-height: 82vh; border-radius: 4px; }
+.visor-medio img, .visor-medio video { max-width: 90vw; max-height: 82vh; border-radius: 4px; display: block; margin: 0 auto; }
 .visor figcaption { color: #f5e6e0; margin-top: .75rem; }
 .visor button { position: absolute; background: none; border: none; color: white; font-size: 3rem; cursor: pointer; padding: 1rem; }
 .visor-cerrar { top: 0; right: .5rem; }

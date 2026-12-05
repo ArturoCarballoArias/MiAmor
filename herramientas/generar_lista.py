@@ -1,4 +1,4 @@
-"""Genera fotos/fotos.json leyendo la fecha de cada foto (EXIF, o AAAA-MM-DD en el nombre).
+"""Genera fotos/fotos.json leyendo la fecha de cada foto o video (EXIF, o AAAA-MM-DD en el nombre).
 
 Uso:  python3 herramientas/generar_lista.py
 Conserva los textos ("texto") que ya estuvieran escritos en fotos.json.
@@ -12,10 +12,17 @@ from PIL import Image
 
 CARPETA = Path(__file__).resolve().parent.parent / "fotos"
 SALIDA = CARPETA / "fotos.json"
-EXTENSIONES = {".jpg", ".jpeg", ".png", ".webp"}
+IMAGENES = {".jpg", ".jpeg", ".png", ".webp"}
+VIDEOS = {".mp4", ".mov", ".webm"}
+EXTENSIONES = IMAGENES | VIDEOS
+
+# Archivos cuyo nombre empieza así se muestran juntos en un solo álbum
+GRUPOS = {"rtc-snapshot": "Videollamada"}
 
 
 def fecha_de(ruta: Path) -> str | None:
+    if ruta.suffix.lower() in VIDEOS:
+        return fecha_en_nombre(ruta)
     try:
         exif = Image.open(ruta).getexif()
         valor = exif.get_ifd(0x8769).get(36867) or exif.get(306)  # DateTimeOriginal / DateTime
@@ -23,6 +30,10 @@ def fecha_de(ruta: Path) -> str | None:
             return datetime.strptime(valor[:10], "%Y:%m:%d").strftime("%Y-%m-%d")
     except Exception:
         pass
+    return fecha_en_nombre(ruta)
+
+
+def fecha_en_nombre(ruta: Path) -> str | None:
     # Solo fechas reales como 20231225 o 2023-12-25, no números largos al azar
     m = re.search(r"(?<!\d)((?:19|20)\d{2})[-_]?(0[1-9]|1[0-2])[-_]?(0[1-9]|[12]\d|3[01])(?!\d)", ruta.stem)
     return f"{m[1]}-{m[2]}-{m[3]}" if m else None
@@ -41,7 +52,11 @@ def main():
         fecha = previa.get("fecha") or fecha_de(ruta)
         if not fecha:
             sin_fecha.append(ruta.name)
-        fotos.append({"archivo": ruta.name, "fecha": fecha, "texto": previa.get("texto", "")})
+        foto = {"archivo": ruta.name, "fecha": fecha, "texto": previa.get("texto", "")}
+        grupo = previa.get("grupo") or next((g for pre, g in GRUPOS.items() if ruta.name.startswith(pre)), None)
+        if grupo:
+            foto["grupo"] = grupo
+        fotos.append(foto)
 
     fotos.sort(key=lambda f: (f["fecha"] is None, f["fecha"] or "", f["archivo"]))
     SALIDA.write_text(json.dumps(fotos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
