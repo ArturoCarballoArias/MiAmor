@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Mi Amor</h1>
+    <p class="subtitulo">Nuestros momentos juntos</p>
+  </header>
+
+  <section class="sorpresa">
+    <button id="boton-fecha">✨ Fecha random ✨</button>
+    <div id="resultado" class="resultado oculto">
+      <p class="resultado-fecha" id="resultado-fecha"></p>
+      <img id="resultado-foto" alt="">
+      <p class="resultado-nota" id="resultado-nota"></p>
+    </div>
+  </section>
+
+  <main>
+    <div id="galeria" class="galeria"></div>
+    <p id="vacio" class="vacio oculto">Todavía no hay fotos… pronto 💕</p>
+  </main>
+
+  <div id="visor" class="visor oculto">
+    <button class="visor-cerrar" aria-label="Cerrar">×</button>
+    <button class="visor-flecha izq" aria-label="Anterior">‹</button>
+    <figure>
+      <img id="visor-foto" alt="">
+      <figcaption id="visor-texto"></figcaption>
+    </figure>
+    <button class="visor-flecha der" aria-label="Siguiente">›</button>
+  </div>
+
+  <footer>Hecho con ❤️</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
