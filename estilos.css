@@ -272,3 +272,15 @@ footer { text-align: center; padding: 3rem 1rem; font-size: .85rem; }
 .contador-numeros.cuatro { grid-template-columns: repeat(4, 1fr); }
 .juntos-total { margin-top: 1.1rem; font-size: 1.05rem; }
 .juntos-aniversario { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed rgba(217, 122, 140, .45); }
+
+/* ---------- Nonito ---------- */
+#vista-nonito { max-width: 640px; }
+.nonito { text-align: center; }
+.nonito h2 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 2rem; color: var(--rosa-oscuro); margin-bottom: .8rem; }
+.nonito-cuarto {
+  width: 100%; aspect-ratio: 192 / 128; display: block;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  border-radius: 10px; border: 4px solid white;
+  box-shadow: 0 10px 30px rgba(0,0,0,.1); cursor: pointer; touch-action: manipulation;
+}
+.nonito-pista { margin-top: .8rem; font-size: .85rem; }

@@ -6,7 +6,7 @@
   <title>Mi Amor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=9">
+  <link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body>
   <header>
@@ -19,6 +19,7 @@
       <button id="boton-fecha" class="boton">✨ Fecha random ✨</button>
       <button id="boton-galeria" class="boton boton-secundario" data-ir="galeria">📷 Galería</button>
       <button id="boton-juntos" class="boton boton-secundario" data-ir="juntos">⏳ Nuestro contador</button>
+      <button id="boton-nonito" class="boton boton-secundario" data-ir="nonito">🐶 Nonito</button>
       <button id="boton-adviento" class="boton boton-navidad" data-ir="adviento">🎄 Calendario de adviento</button>
     </div>
     <div id="resultado" class="resultado oculto">
@@ -51,6 +52,15 @@
         <p class="contador-titulo" id="aniversario-titulo"></p>
         <div id="aniversario-contador" class="contador-numeros cuatro"></div>
       </div>
+    </div>
+  </main>
+
+  <main id="vista-nonito" class="oculto">
+    <button class="volver">‹ Volver</button>
+    <div class="nonito">
+      <h2>Nonito</h2>
+      <canvas id="nonito-cuarto" class="nonito-cuarto" aria-label="El cuarto de Nonito"></canvas>
+      <p class="nonito-pista">Tócalo para apapacharlo 💕 o toca el piso para que vaya</p>
     </div>
   </main>
 
@@ -93,8 +103,9 @@
 
   <footer>Hecho con ❤️</footer>
 
-  <script src="script.js?v=9"></script>
-  <script src="adviento.js?v=9"></script>
-  <script src="juntos.js?v=9"></script>
+  <script src="script.js?v=10"></script>
+  <script src="adviento.js?v=10"></script>
+  <script src="juntos.js?v=10"></script>
+  <script src="nonito.js?v=10"></script>
 </body>
 </html>
