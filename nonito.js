@@ -16,7 +16,8 @@
     n: '#3a3234', e: '#0c0a0c', h: '#ffffff', g: '#6b5f60', t: '#e5707f',
   };
 
-  // Nonito de frente, sentado (32 x 32)
+  // Nonito de frente, sentado como bulldog francés: cabezota, pecho ancho,
+  // patitas cortas y muslos a los lados (32 x 32)
   const BASE = [
     "....ooo..................ooo....",
     "...okkko................okkko...",
@@ -39,17 +40,17 @@
     "...osswwwwwwnwwnnwwnwwkkkkko....",
     "....osswwwwwwwwwwwwwwkkkkkso....",
     "....oosswwwwwwwwwwwwwwwwssoo....",
-    "...owwwwwwssssssssssssswwwwwo...",
-    "..owwwwwwwwwwwwwwwwwwwwwwwwwwo..",
-    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
-    ".owwwwwwwwwwwwwwwwwwwwwwwwwwwwo.",
-    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
-    "owwswwwwwwwwwwwwwwwwwwwwwwwwswwo",
-    "owwswwwwwwwwwwwwwwwwwwwwwwwwswwo",
-    "owwwswwwwwwwwwwwwwwwwwwwwwwswwwo",
-    "owwwswwwwwwwwwwwwwwwwwwwwwwswwwo",
-    "owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
-    "oooooooooooooooooooooooooooooooo",
+    "......owwwwsssssssssswwwwo......",
+    ".....oowwwwwwwwwwwwwwwwwwoo.....",
+    "...oowwwwwwwwwwwwwwwwwwwwwwoo...",
+    "..owswwwwwwwwswwwwswwwwwwwwswo..",
+    ".owswwwwwwwwwswwwwswwwwwwwwwswo.",
+    "owswwwwowwwwwswwwwswwwwwowwwwswo",
+    "owswwwwowwwwwswwwwswwwwwowwwwswo",
+    "owwwwwwowwwwwsssssswwwwwowwwwwwo",
+    ".owwwwwowwwwwoooooowwwwwowwwwwo.",
+    "..owwwwowswswo....owswswowwwwo..",
+    "...oooooooooo......oooooooooo...",
   ];
 
   /* ---------- Sprites ---------- */
@@ -57,8 +58,8 @@
   const cacheSprites = new Map();
 
   // ojos: normal | izq | der | cerrados | felices
-  function sprite({ ojos = 'normal', oreja = '', lengua = 0 } = {}) {
-    const clave = `${ojos}|${oreja}|${lengua}`;
+  function sprite({ ojos = 'normal', oreja = '', lengua = 0, pata = '' } = {}) {
+    const clave = `${ojos}|${oreja}|${lengua}|${pata}`;
     if (cacheSprites.has(clave)) return cacheSprites.get(clave);
     const g = BASE.map((r) => r.split(''));
 
@@ -90,6 +91,12 @@
       'okkkkko'.split('').forEach((ch, i) => { g[2][23 + i] = ch; });
     }
 
+    // patita levantada al caminar
+    const columnasPata = { izq: [8, 12], der: [19, 23] }[pata];
+    if (columnasPata) {
+      for (let c = columnasPata[0]; c <= columnasPata[1]; c++) { g[31][c] = '.'; g[30][c] = 'o'; }
+    }
+
     // lengüita
     if (lengua >= 1) g[19][15] = g[19][16] = 't';
     if (lengua >= 2) g[20][15] = g[20][16] = 't';
@@ -107,20 +114,10 @@
     return c;
   }
 
-  function pata(x, y) {
-    ctx.fillStyle = PALETA.o;
-    ctx.fillRect(x + 1, y, 4, 1);
-    ctx.fillRect(x, y + 1, 1, 1);
-    ctx.fillRect(x + 5, y + 1, 1, 1);
-    ctx.fillRect(x + 1, y + 2, 4, 1);
-    ctx.fillStyle = PALETA.w;
-    ctx.fillRect(x + 1, y + 1, 4, 1);
-  }
-
   /* ---------- El cuarto ---------- */
 
   const SUELO = 84;           // donde empieza el piso
-  const ARRIBA_PERRO = 81;    // posición vertical de Nonito parado
+  const ARRIBA_PERRO = 83;    // posición vertical de Nonito parado
   const PLATO_X = 22;         // x de Nonito cuando come
   const CAMA_X = 147;         // x de Nonito cuando duerme
   const X_MIN = 4, X_MAX = 118;
@@ -278,7 +275,7 @@
   function dibujarNonito(ahora) {
     let ojos = ahora < parpadeoHasta ? 'cerrados' : 'normal';
     let oreja = ahora < orejaHasta ? orejaLado : '';
-    let lengua = 0, offY = Math.floor(ahora / 800) % 2, patas = true, levanta = '';
+    let lengua = 0, offY = Math.floor(ahora / 800) % 2, levanta = '';
     const t = (ahora - (est.desde || 0)) / 1000;
 
     switch (est.tipo) {
@@ -297,21 +294,20 @@
         break;
       case 'comer': {
         const abajo = Math.floor(ahora / 260) % 2;
-        offY = abajo ? 3 : 0;
+        offY = abajo ? 1 : 0;
         ojos = abajo ? 'cerrados' : ojos;
         if (abajo && ahora - ultimaMiga > 300) { soltar('miga', nonito.x + 16, 102); ultimaMiga = ahora; }
         break;
       }
       case 'dormir':
-        ojos = 'cerrados'; oreja = ''; patas = false;
-        offY = 6 + (Math.floor(ahora / 1500) % 2);
+        ojos = 'cerrados'; oreja = '';
+        offY = 4 + (Math.floor(ahora / 1500) % 2);
         if (ahora - ultimaZ > 1300) { soltar('z', nonito.x + 24, ARRIBA_PERRO + 4); ultimaZ = ahora; }
         break;
       case 'bostezo':
         ojos = 'cerrados';
         lengua = 2;
-        patas = nonito.x <= X_MAX;
-        offY = nonito.x > X_MAX ? 5 : 0;
+        offY = nonito.x > X_MAX ? 4 : 0;
         break;
       case 'feliz':
         ojos = 'felices';
@@ -321,12 +317,7 @@
 
     const x = Math.round(nonito.x);
     const y = ARRIBA_PERRO + offY;
-    ctx.drawImage(sprite({ ojos, oreja, lengua }), x, y);
-    if (patas) {
-      const piso = ARRIBA_PERRO + 31;
-      pata(x + 7, Math.min(y + 31, piso) - (levanta === 'izq' ? 1 : 0));
-      pata(x + 19, Math.min(y + 31, piso) - (levanta === 'der' ? 1 : 0));
-    }
+    ctx.drawImage(sprite({ ojos, oreja, lengua, pata: levanta }), x, y);
   }
 
   /* ---------- Tocar ---------- */
