@@ -10,10 +10,10 @@
     {"dia": 7, "emoji": "👨‍🍳", "tipo": "vale", "titulo": "Chef privado por una noche", "texto": "Vale por una cena de tres tiempos cocinada por mí. Tú eliges el menú, yo cocino y yo lavo los trastes.", "tamano": "mediano"},
     {"dia": 8, "emoji": "💌", "tipo": "recuerdo", "titulo": "Un recuerdo para hoy", "texto": "Mira lo que encontré… Gracias por todos los momentos que hemos vivido.", "tamano": "chico"},
     {"dia": 9, "emoji": "🎄", "tipo": "vale", "titulo": "Starbucks navideño", "texto": "Vale por una bebida de temporada de Starbucks y un paseo para ver luces navideñas, tomados de la mano.", "tamano": "chico"},
-    {"dia": 10, "emoji": "👗", "tipo": "vale", "titulo": "Tarde de compras", "texto": "Vale por una tarde de compras: yo cargo las bolsas, te espero afuera del probador y te digo que todo se te ve hermoso (porque es verdad).", "tamano": "mediano"},
+    {"dia": 10, "emoji": "👗", "tipo": "vale", "titulo": "Una prenda para ti", "texto": "Vale por una prenda que tú elijas: ese vestido, esa blusa o lo que se te antoje. Tú escoges, yo pago y te digo que se te ve hermosa (porque es verdad).", "tamano": "mediano"},
     {"dia": 11, "emoji": "🍿", "tipo": "vale", "titulo": "Noche de películas", "texto": "Vale por una noche de películas: tú eliges la peli, yo preparo palomitas, snacks y las cobijas.", "tamano": "chico"},
     {"dia": 12, "emoji": "🍪", "tipo": "vale", "titulo": "Horneamos galletas navideñas", "texto": "Vale por una tarde horneando y decorando galletas navideñas juntos. Las feas nos las comemos primero.", "tamano": "mediano"},
-    {"dia": 13, "emoji": "🌮", "tipo": "vale", "titulo": "Tour de antojos", "texto": "Vale por un tour de comida: tres lugares en una sola noche (algo salado, algo dulce y algo de beber). Tú eliges la ruta.", "tamano": "mediano"},
+    {"dia": 13, "emoji": "🍰", "tipo": "vale", "titulo": "Un postre", "texto": "Vale por el postre que tú quieras: pastel, crepas, helado o ese antojo dulce que traes en mente. Vamos juntos por él (y me convidas una cucharada).", "tamano": "mediano"},
     {"dia": 14, "emoji": "💌", "tipo": "recuerdo", "titulo": "Nuestro pasado bonito", "texto": "Quiero llenar muchos días más de recuerdos como este, contigo.", "tamano": "chico"},
     {"dia": 15, "emoji": "🛒", "tipo": "vale", "titulo": "Reto de outfits en Shein", "texto": "Vale por un reto: yo armo un outfit para ti en Shein y tú uno para mí. El que gane elige la siguiente cita (yo pago los dos 😉).", "tamano": "mediano"},
     {"dia": 16, "emoji": "🧖‍♀️", "tipo": "vale", "titulo": "Spa en casa", "texto": "Vale por una noche de spa: mascarillas, masaje en los pies y música tranquila. Tu único trabajo es relajarte.", "tamano": "chico"},
@@ -21,9 +21,9 @@
     {"dia": 18, "emoji": "🥐", "tipo": "vale", "titulo": "Brunch bonito", "texto": "Vale por un brunch en un lugar bonito, de esos con fotos para Instagram. Café incluido, obvio.", "tamano": "mediano"},
     {"dia": 19, "emoji": "🍫", "tipo": "vale", "titulo": "Antojo a domicilio", "texto": "Vale por un antojo cuando tú quieras, a la hora que sea. Me mandas mensaje y llego con lo que se te antojó.", "tamano": "chico"},
     {"dia": 20, "emoji": "💌", "tipo": "recuerdo", "titulo": "Otro recuerdo para ti", "texto": "Ya casi es Navidad, y mi regalo favorito siempre vas a ser tú.", "tamano": "chico"},
-    {"dia": 21, "emoji": "🎅", "tipo": "vale", "titulo": "Pijamas navideñas iguales", "texto": "Vale por un par de pijamas navideñas iguales (sí, de Shein). Nos las ponemos y nos tomamos la foto más cursi del año.", "tamano": "chico"},
+    {"dia": 21, "emoji": "🎅", "tipo": "vale", "titulo": "Café y película navideña en pijamas", "texto": "Vale por una noche de café calientito y película navideña, los dos en pijama y bajo las cobijas. Tú eliges la peli, yo preparo el café.", "tamano": "chico"},
     {"dia": 22, "emoji": "☕", "tipo": "vale", "titulo": "Starbucks + chisme", "texto": "Vale por una tarde de Starbucks donde me cuentas todo y yo solo escucho y digo «noooo, ¿en serio?».", "tamano": "chico"},
     {"dia": 23, "emoji": "🎁", "tipo": "vale", "titulo": "Cita sorpresa", "texto": "Vale por una cita sorpresa que yo planeo de principio a fin. Tú solo ponte bonita (ya lo eres) y déjate llevar.", "tamano": "grande"},
-    {"dia": 24, "emoji": "❤️", "tipo": "carta", "titulo": "Feliz Nochebuena, mi amor", "texto": "Gracias por cada día, por cada risa y por cada recuerdo de esta página. Este calendario se acaba hoy, pero lo nuestro apenas empieza. Te amo muchísimo. Vale por un abrazo infinito, sin fecha de vencimiento.", "tamano": "grande"}
+    {"dia": 24, "emoji": "❤️", "tipo": "carta", "titulo": "Feliz Nochebuena, mi amor", "texto": "Gracias por cada día, por cada risa y por cada recuerdo de esta página. Este calendario se acaba hoy, pero lo nuestro apenas empieza. Te amo muchísimo. Vale por un objeto que tú quieras, el que sea, y por un abrazo infinito sin fecha de vencimiento.", "tamano": "grande", "canjeable": true}
   ]
 }

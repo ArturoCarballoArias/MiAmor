@@ -116,10 +116,10 @@ function mostrarSorpresa(info) {
     fotoCaja.append(pie);
   }
 
-  // Solo los vales se canjean
+  // Se canjean los vales y los días marcados con "canjeable": true
   const canjear = document.getElementById('sorpresa-canjear');
   const sello = document.getElementById('sorpresa-sello');
-  const esVale = info.tipo === 'vale';
+  const esVale = info.tipo === 'vale' || info.canjeable === true;
   canjear.classList.toggle('oculto', !esVale || canjeados.has(info.dia));
   sello.classList.toggle('oculto', !esVale || !canjeados.has(info.dia));
   canjear.textContent = '🎟️ Canjear vale';
