@@ -1,8 +1,8 @@
 // Calendario de adviento: el contenido de cada día está en adviento.json.
 // Una puerta solo se abre cuando ya llegó su día.
+// Cada día tiene un tamaño según el premio: "chico", "mediano" (doble de ancho) o "grande" (doble de ancho y alto).
 // Para probarlo como si fuera otro día: agrega ?hoy=2026-12-24 al final del link.
 
-const ORDEN_PUERTAS = [7, 15, 2, 20, 11, 24, 4, 18, 9, 13, 1, 22, 16, 6, 19, 3, 23, 10, 14, 5, 21, 12, 17, 8];
 const COLORES = ['rojo', 'verde', 'rosa', 'dorado'];
 const guardado = (clave) => new Set(JSON.parse(localStorage.getItem(clave) || '[]'));
 const guardar = (clave, conjunto) => localStorage.setItem(clave, JSON.stringify([...conjunto]));
@@ -35,13 +35,12 @@ async function iniciarAdviento() {
 function pintarAdviento() {
   const caja = document.getElementById('adviento');
   caja.replaceChildren();
-  const porDia = new Map(adviento.dias.map((d) => [d.dia, d]));
+  const dias = [...adviento.dias].sort((a, b) => a.dia - b.dia);
 
-  ORDEN_PUERTAS.forEach((dia, i) => {
-    const info = porDia.get(dia);
-    if (!info) return;
+  dias.forEach((info, i) => {
+    const dia = info.dia;
     const puerta = document.createElement('button');
-    puerta.className = `puerta ${COLORES[i % COLORES.length]}`;
+    puerta.className = `puerta ${COLORES[i % COLORES.length]} ${info.tamano || 'chico'}`;
     puerta.setAttribute('aria-label', `Día ${dia}`);
     const esHoy = hoy().getMonth() === 11 && hoy().getDate() === dia && hoy().getFullYear() === adviento.anio;
     if (abiertos.has(dia)) puerta.classList.add('abierta');

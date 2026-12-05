@@ -154,14 +154,14 @@ footer { text-align: center; padding: 3rem 1rem; font-size: .85rem; }
 .adviento-cabecera p { margin-top: .3rem; font-size: .95rem; }
 
 .adviento {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem;
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(84px, 24vw, 125px); gap: .6rem;
   padding: .8rem; border-radius: 12px;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='8' y='26' font-size='14' opacity='.12'%3E❄%3C/text%3E%3C/svg%3E");
   box-shadow: 0 10px 30px rgba(0,0,0,.08);
 }
 
 .puerta {
-  position: relative; aspect-ratio: 3 / 4; border: none; padding: 0; cursor: pointer;
+  position: relative; border: none; padding: 0; cursor: pointer;
   background: #fbefe6; border-radius: 8px; perspective: 600px;
   box-shadow: inset 0 2px 6px rgba(0,0,0,.12);
   font-family: inherit;
@@ -180,6 +180,19 @@ footer { text-align: center; padding: 3rem 1rem; font-size: .85rem; }
 .puerta-numero { font-family: 'Playfair Display', serif; font-size: 1.6rem; line-height: 1; }
 .puerta-candado { font-size: .8rem; opacity: 0; }
 
+/* Tamaños según el premio */
+.mediano { grid-column: span 2; }
+.grande { grid-column: span 2; grid-row: span 2; }
+.mediano .puerta-interior { font-size: 2.4rem; }
+.grande .puerta-interior { font-size: 3.6rem; }
+.grande .puerta-numero { font-size: 2.8rem; }
+.grande .puerta-candado { font-size: 1.1rem; }
+/* moño en las puertas grandes */
+.grande .puerta-hoja::after {
+  content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 6px; margin-top: -3px;
+  background: rgba(255,255,255,.25);
+}
+
 .rojo .puerta-hoja { background: var(--rojo); }
 .verde .puerta-hoja { background: var(--verde); }
 .rosa .puerta-hoja { background: var(--rosa); }
@@ -190,7 +203,9 @@ footer { text-align: center; padding: 3rem 1rem; font-size: .85rem; }
   background: rgba(255,255,255,.25);
 }
 
-.cerrada .puerta-hoja { opacity: .6; }
+.cerrada .puerta-hoja { filter: grayscale(.35) brightness(1.12); }
+/* el premio no se ve hasta abrir la puerta */
+.puerta:not(.abierta) .puerta-interior { visibility: hidden; }
 .cerrada .puerta-candado { opacity: .9; }
 .disponible .puerta-hoja { animation: latido 2.2s ease-in-out infinite; }
 .hoy .puerta-hoja { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--dorado), 0 0 18px rgba(201, 162, 77, .8); }
