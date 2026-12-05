@@ -23,7 +23,8 @@ def fecha_de(ruta: Path) -> str | None:
             return datetime.strptime(valor[:10], "%Y:%m:%d").strftime("%Y-%m-%d")
     except Exception:
         pass
-    m = re.search(r"(\d{4})[-_]?(\d{2})[-_]?(\d{2})", ruta.stem)
+    # Solo fechas reales como 20231225 o 2023-12-25, no números largos al azar
+    m = re.search(r"(?<!\d)((?:19|20)\d{2})[-_]?(0[1-9]|1[0-2])[-_]?(0[1-9]|[12]\d|3[01])(?!\d)", ruta.stem)
     return f"{m[1]}-{m[2]}-{m[3]}" if m else None
 
 
@@ -40,14 +41,13 @@ def main():
         fecha = previa.get("fecha") or fecha_de(ruta)
         if not fecha:
             sin_fecha.append(ruta.name)
-            continue
         fotos.append({"archivo": ruta.name, "fecha": fecha, "texto": previa.get("texto", "")})
 
-    fotos.sort(key=lambda f: f["fecha"])
+    fotos.sort(key=lambda f: (f["fecha"] is None, f["fecha"] or "", f["archivo"]))
     SALIDA.write_text(json.dumps(fotos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(fotos)} fotos guardadas en {SALIDA}")
     if sin_fecha:
-        print("Sin fecha (añádela a mano en fotos.json):", ", ".join(sin_fecha))
+        print(f"{len(sin_fecha)} sin fecha (salen en la galería pero no en la fecha random; añádela a mano en fotos.json)")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,11 @@ const aFecha = (s) => new Date(s + 'T12:00:00');
 const DIA = 24 * 60 * 60 * 1000;
 
 let fotos = [];
+let conFecha = []; // solo las fotos con fecha entran en la fecha random
 let actual = 0;
+
+const descripcion = (f) =>
+  [f.fecha && formatoFecha.format(aFecha(f.fecha)), f.texto].filter(Boolean).join(' · ');
 
 async function iniciar() {
   try {
@@ -14,7 +18,9 @@ async function iniciar() {
   } catch {
     fotos = [];
   }
-  fotos.sort((a, b) => a.fecha.localeCompare(b.fecha));
+  // Primero las fotos con fecha (de la más antigua a la más reciente), al final las que no tienen
+  fotos.sort((a, b) => (!a.fecha - !b.fecha) || (a.fecha || '').localeCompare(b.fecha || ''));
+  conFecha = fotos.filter((f) => f.fecha);
   pintarGaleria();
 }
 
@@ -22,17 +28,17 @@ function pintarGaleria() {
   const galeria = document.getElementById('galeria');
   if (!fotos.length) {
     document.getElementById('vacio').classList.remove('oculto');
-    document.getElementById('boton-fecha').disabled = true;
-    return;
   }
+  if (!conFecha.length) document.getElementById('boton-fecha').disabled = true;
   fotos.forEach((f, i) => {
     const fig = document.createElement('figure');
     const img = document.createElement('img');
-    img.src = 'fotos/' + f.archivo;
+    img.src = 'fotos/' + encodeURIComponent(f.archivo);
     img.alt = f.texto || '';
     img.loading = 'lazy';
     const cap = document.createElement('figcaption');
-    cap.textContent = f.texto ? `${formatoFecha.format(aFecha(f.fecha))} · ${f.texto}` : formatoFecha.format(aFecha(f.fecha));
+    cap.textContent = descripcion(f);
+    if (!cap.textContent) cap.classList.add('oculto');
     fig.append(img, cap);
     fig.addEventListener('click', () => abrirVisor(i));
     galeria.append(fig);
@@ -41,19 +47,19 @@ function pintarGaleria() {
 
 // Elige un día al azar entre la primera y la última foto y muestra la foto más cercana a ese día
 function fechaRandom() {
-  const inicio = aFecha(fotos[0].fecha).getTime();
-  const fin = aFecha(fotos[fotos.length - 1].fecha).getTime();
+  const inicio = aFecha(conFecha[0].fecha).getTime();
+  const fin = aFecha(conFecha[conFecha.length - 1].fecha).getTime();
   const dias = Math.round((fin - inicio) / DIA);
   const elegida = new Date(inicio + Math.floor(Math.random() * (dias + 1)) * DIA);
 
-  let cercana = fotos[0];
-  for (const f of fotos) {
+  let cercana = conFecha[0];
+  for (const f of conFecha) {
     if (Math.abs(aFecha(f.fecha) - elegida) < Math.abs(aFecha(cercana.fecha) - elegida)) cercana = f;
   }
 
   const diferencia = Math.round(Math.abs(aFecha(cercana.fecha) - elegida) / DIA);
   document.getElementById('resultado-fecha').textContent = formatoFecha.format(elegida);
-  document.getElementById('resultado-foto').src = 'fotos/' + cercana.archivo;
+  document.getElementById('resultado-foto').src = 'fotos/' + encodeURIComponent(cercana.archivo);
   document.getElementById('resultado-nota').textContent =
     diferencia === 0
       ? (cercana.texto || 'Justo este día 💕')
@@ -70,9 +76,8 @@ const visor = document.getElementById('visor');
 function abrirVisor(i) {
   actual = (i + fotos.length) % fotos.length;
   const f = fotos[actual];
-  document.getElementById('visor-foto').src = 'fotos/' + f.archivo;
-  document.getElementById('visor-texto').textContent =
-    formatoFecha.format(aFecha(f.fecha)) + (f.texto ? ' · ' + f.texto : '');
+  document.getElementById('visor-foto').src = 'fotos/' + encodeURIComponent(f.archivo);
+  document.getElementById('visor-texto').textContent = descripcion(f);
   visor.classList.remove('oculto');
 }
 const cerrarVisor = () => visor.classList.add('oculto');
