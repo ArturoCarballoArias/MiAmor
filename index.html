@@ -6,7 +6,7 @@
   <title>Mi Amor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=8">
+  <link rel="stylesheet" href="estilos.css?v=9">
 </head>
 <body>
   <header>
@@ -18,6 +18,7 @@
     <div class="botones">
       <button id="boton-fecha" class="boton">✨ Fecha random ✨</button>
       <button id="boton-galeria" class="boton boton-secundario" data-ir="galeria">📷 Galería</button>
+      <button id="boton-juntos" class="boton boton-secundario" data-ir="juntos">⏳ Nuestro contador</button>
       <button id="boton-adviento" class="boton boton-navidad" data-ir="adviento">🎄 Calendario de adviento</button>
     </div>
     <div id="resultado" class="resultado oculto">
@@ -35,6 +36,22 @@
     <button class="volver">‹ Volver</button>
     <div id="galeria"></div>
     <p id="vacio" class="vacio oculto">Todavía no hay fotos… pronto 💕</p>
+  </main>
+
+  <main id="vista-juntos" class="oculto">
+    <button class="volver">‹ Volver</button>
+    <div class="juntos">
+      <div class="corazon-latiendo">❤️</div>
+      <p class="juntos-titulo">Juntos desde el</p>
+      <h2 id="juntos-desde"></h2>
+      <div id="juntos-contador" class="contador-numeros grande"></div>
+      <p id="juntos-total" class="juntos-total"></p>
+
+      <div class="juntos-aniversario">
+        <p class="contador-titulo" id="aniversario-titulo"></p>
+        <div id="aniversario-contador" class="contador-numeros cuatro"></div>
+      </div>
+    </div>
   </main>
 
   <main id="vista-adviento" class="oculto">
@@ -76,7 +93,8 @@
 
   <footer>Hecho con ❤️</footer>
 
-  <script src="script.js?v=8"></script>
-  <script src="adviento.js?v=8"></script>
+  <script src="script.js?v=9"></script>
+  <script src="adviento.js?v=9"></script>
+  <script src="juntos.js?v=9"></script>
 </body>
 </html>

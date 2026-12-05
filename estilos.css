@@ -257,3 +257,18 @@ footer { text-align: center; padding: 3rem 1rem; font-size: .85rem; }
 
 .confeti { position: fixed; top: -40px; z-index: 30; pointer-events: none; animation: caer 3s linear forwards; }
 @keyframes caer { to { transform: translateY(110vh) rotate(360deg); opacity: .3; } }
+
+/* ---------- Nuestro contador ---------- */
+#vista-juntos { max-width: 520px; }
+.juntos {
+  background: white; border-radius: 14px; padding: 2rem 1.2rem 2.2rem; text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+.corazon-latiendo { font-size: 3rem; animation: latir 1.2s ease-in-out infinite; }
+@keyframes latir { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+.juntos-titulo { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; margin-top: .6rem; }
+.juntos h2 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 1.9rem; color: var(--rosa-oscuro); margin: .2rem 0 1.4rem; }
+.contador-numeros.grande .numero { font-size: 2.1rem; }
+.contador-numeros.cuatro { grid-template-columns: repeat(4, 1fr); }
+.juntos-total { margin-top: 1.1rem; font-size: 1.05rem; }
+.juntos-aniversario { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed rgba(217, 122, 140, .45); }

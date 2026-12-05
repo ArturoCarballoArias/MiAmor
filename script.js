@@ -103,7 +103,7 @@ function tarjetaAlbum(nombre, lista) {
 
 /* ---------- Vistas: inicio, galería y adviento (el botón "atrás" del celular funciona) ---------- */
 
-const VISTAS = { '': 'vista-inicio', '#galeria': 'vista-galeria', '#adviento': 'vista-adviento' };
+const VISTAS = { '': 'vista-inicio', '#galeria': 'vista-galeria', '#adviento': 'vista-adviento', '#juntos': 'vista-juntos' };
 
 function cambiarVista() {
   const activa = VISTAS[location.hash] || 'vista-inicio';
@@ -170,12 +170,11 @@ const UNIDADES = [
   ['horas', 'hora', 'horas'], ['minutos', 'minuto', 'minutos'], ['segundos', 'segundo', 'segundos'],
 ];
 
-function actualizarContador() {
-  if (!fechaContador) return;
-  const t = tiempoDesde(fechaContador);
-  const caja = document.getElementById('contador');
-  if (!caja.children.length) {
-    for (const [clave] of UNIDADES) {
+// Dibuja (o actualiza) las cajitas de números de un contador
+function pintarUnidades(caja, t, unidades = UNIDADES) {
+  if (caja.children.length !== unidades.length) {
+    caja.replaceChildren();
+    for (const [clave] of unidades) {
       const u = document.createElement('div');
       u.className = 'unidad';
       u.dataset.clave = clave;
@@ -183,12 +182,17 @@ function actualizarContador() {
       caja.append(u);
     }
   }
-  for (const [clave, uno, varios] of UNIDADES) {
+  for (const [clave, uno, varios] of unidades) {
     const u = caja.querySelector(`[data-clave="${clave}"]`);
     const reloj = ['horas', 'minutos', 'segundos'].includes(clave);
-    u.querySelector('.numero').textContent = reloj ? String(t[clave]).padStart(2, '0') : t[clave];
+    u.querySelector('.numero').textContent = reloj ? String(t[clave]).padStart(2, '0') : t[clave].toLocaleString('es');
     u.querySelector('.etiqueta').textContent = t[clave] === 1 ? uno : varios;
   }
+}
+
+function actualizarContador() {
+  if (!fechaContador) return;
+  pintarUnidades(document.getElementById('contador'), tiempoDesde(fechaContador));
 }
 setInterval(actualizarContador, 1000);
 
