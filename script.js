@@ -103,7 +103,7 @@ function tarjetaAlbum(nombre, lista) {
 
 /* ---------- Vistas: inicio, galería y adviento (el botón "atrás" del celular funciona) ---------- */
 
-const VISTAS = { '': 'vista-inicio', '#galeria': 'vista-galeria', '#adviento': 'vista-adviento', '#juntos': 'vista-juntos', '#nonito': 'vista-nonito' };
+const VISTAS = { '': 'vista-inicio', '#galeria': 'vista-galeria', '#adviento': 'vista-adviento', '#juntos': 'vista-juntos', '#nonito': 'vista-nonito', '#vestidor': 'vista-vestidor' };
 
 function cambiarVista() {
   const activa = VISTAS[location.hash] || 'vista-inicio';
