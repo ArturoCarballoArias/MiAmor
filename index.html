@@ -6,7 +6,7 @@
   <title>Mi Amor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=11">
+  <link rel="stylesheet" href="estilos.css?v=12">
 </head>
 <body>
   <header>
@@ -20,6 +20,7 @@
       <button id="boton-galeria" class="boton boton-secundario" data-ir="galeria">📷 Galería</button>
       <button id="boton-juntos" class="boton boton-secundario" data-ir="juntos">⏳ Nuestro contador</button>
       <button id="boton-nonito" class="boton boton-secundario" data-ir="nonito">🐶 Nonito</button>
+      <button id="boton-vestidor" class="boton boton-barbie" data-ir="vestidor">👗 Vestidor Barbie</button>
       <button id="boton-adviento" class="boton boton-navidad" data-ir="adviento">🎄 Calendario de adviento</button>
     </div>
     <div id="resultado" class="resultado oculto">
@@ -74,6 +75,63 @@
     <p id="adviento-aviso" class="adviento-aviso" aria-live="polite"></p>
   </main>
 
+  <main id="vista-vestidor" class="oculto">
+    <button class="volver">‹ Volver</button>
+    <div class="vestidor">
+      <h2>Vestidor Barbie</h2>
+      <div class="vestidor-pestanas" role="tablist">
+        <button class="vestidor-pestana activa" data-panel="closet">👚 Mi clóset</button>
+        <button class="vestidor-pestana" data-panel="outfit">💃 Armar outfit</button>
+      </div>
+
+      <section id="vestidor-closet">
+        <button id="vestidor-agregar" class="boton boton-barbie boton-chico">＋ Agregar prenda</button>
+        <input id="vestidor-archivo" type="file" accept="image/*" hidden>
+        <div id="vestidor-filtros" class="vestidor-filtros"></div>
+        <p id="vestidor-vacio" class="vacio oculto">Tu clóset está vacío… ¡súbele una foto de tu ropa! 💖</p>
+        <div id="vestidor-rejilla" class="vestidor-rejilla"></div>
+      </section>
+
+      <section id="vestidor-outfit" class="oculto">
+        <div id="vestidor-escenario" class="vestidor-escenario">
+          <svg class="muneca" viewBox="0 0 100 200" aria-hidden="true">
+            <circle cx="50" cy="20" r="13" />
+            <path d="M44 32 h12 v6 h-12z" />
+            <path d="M32 40 Q50 34 68 40 L66 70 Q64 84 62 92 L70 96 L64 104 L36 104 L30 96 L38 92 Q36 84 34 70 Z" />
+            <path d="M32 41 L22 80 L26 82 L36 50 Z M68 41 L78 80 L74 82 L64 50 Z" />
+            <path d="M37 103 L40 182 L48 182 L49 106 Z M63 103 L60 182 L52 182 L51 106 Z" />
+            <path d="M38 182 h11 v6 h-13z M51 182 h11 l2 6 h-13z" />
+          </svg>
+          <p id="vestidor-outfit-vacio" class="vestidor-outfit-vacio">Primero agrega ropa a tu clóset 💕</p>
+        </div>
+        <div id="vestidor-controles" class="vestidor-controles">
+          <button data-accion="menos" aria-label="Más chica">➖</button>
+          <button data-accion="mas" aria-label="Más grande">➕</button>
+          <button data-accion="atras" aria-label="Mandar atrás">⬇️ Atrás</button>
+          <button data-accion="quitar" aria-label="Quitar prenda">🗑️</button>
+          <button id="vestidor-limpiar" data-accion="limpiar">Quitar todo</button>
+        </div>
+        <p class="vestidor-pista">Toca una prenda para ponérsela y arrástrala para acomodarla</p>
+        <div id="vestidor-tira" class="vestidor-tira"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="vestidor-modal" class="sorpresa-fondo oculto">
+    <div class="vestidor-tarjeta" role="dialog" aria-modal="true" aria-label="Agregar prenda">
+      <div class="vestidor-preview-marco"><img id="vestidor-preview" alt="Vista previa de la prenda"></div>
+      <p id="vestidor-estado" class="vestidor-estado" aria-live="polite"></p>
+      <div id="vestidor-cargando" class="vestidor-cargando oculto"><span></span><span></span><span></span></div>
+      <div id="vestidor-formulario" class="oculto">
+        <div id="vestidor-categorias" class="vestidor-filtros"></div>
+        <input id="vestidor-nombre" class="vestidor-nombre" type="text" maxlength="40" placeholder="Nombre (opcional): mi blusa favorita">
+        <button id="vestidor-original" class="vestidor-link oculto" type="button">Usar la foto original (con fondo)</button>
+        <button id="vestidor-guardar" class="boton boton-barbie boton-chico" type="button">Guardar en el clóset 💖</button>
+      </div>
+      <button id="vestidor-cancelar" class="vestidor-link" type="button">Cancelar</button>
+    </div>
+  </div>
+
   <div id="sorpresa" class="sorpresa-fondo oculto">
     <div class="sorpresa-tarjeta" role="dialog" aria-modal="true">
       <button class="sorpresa-cerrar" aria-label="Cerrar">×</button>
@@ -103,9 +161,10 @@
 
   <footer>Hecho con ❤️</footer>
 
-  <script src="script.js?v=11"></script>
-  <script src="adviento.js?v=11"></script>
-  <script src="juntos.js?v=11"></script>
-  <script src="nonito.js?v=11"></script>
+  <script src="script.js?v=12"></script>
+  <script src="adviento.js?v=12"></script>
+  <script src="juntos.js?v=12"></script>
+  <script src="nonito.js?v=12"></script>
+  <script src="vestidor.js?v=12"></script>
 </body>
 </html>
